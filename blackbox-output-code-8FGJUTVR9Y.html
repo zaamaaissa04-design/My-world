@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم الألمانية - بطاقات تعليمية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Flashcard */
+        .flashcard-container {
+            perspective: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card-front {
+            background: white;
+            color: var(--dark);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .german-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .pronunciation {
+            font-size: 1rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .arabic-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .example {
+            font-size: 1rem;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-nav {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Progress */
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--success);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: white;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .quiz-question {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            border: 2px solid var(--light);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--secondary);
+            background: #f8f9fa;
+        }
+
+        .quiz-option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Level Test */
+        .level-test {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .level-result {
+            text-align: center;
+        }
+
+        .level-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            color: white;
+        }
+
+        .level-circle .level {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .level-circle .label {
+            font-size: 0.9rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🇩🇪 تعلم الألمانية</h1>
+            <p>بطاقات تعليمية + اختبار المستوى</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav">
+            <button class="nav-btn active" onclick="showSection('cards')">📚 البطاقات</button>
+            <button class="nav-btn" onclick="showSection('quiz')">✏️ اختبار</button>
+            <button class="nav-btn" onclick="showSection('level')">📊 مستواك</button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalCards">0</div>
+                <div class="stat-label">إجمالي البطاقات</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="masteredCards">0</div>
+                <div class="stat-label">متقنة</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="quizScore">0</div>
+                <div class="stat-label">درجة الاختبار</div>
+            </div>
+        </div>
+
+        <!-- Flashcards Section -->
+        <div id="cardsSection">
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard" onclick="flipCard()">
+                    <div class="card-face card-front">
+                        <div class="german-text" id="germanWord">Hallo</div>
+                        <div class="pronunciation" id="pronunciation">[هالو]</div>
+                        <p style="margin-top: 20px; color: #7f8c8d;">انقر للقلب</p>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="arabic-text" id="arabicWord">مرحبا</div>
+                        <div class="example" id="exampleSentence"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-danger" onclick="markNotKnown()">❌ لم أعرف</button>
+                <button class="btn btn-nav" onclick="prevCard()">⬅️ السابق</button>
+                <button class="btn btn-success" onclick="markKnown()">✅ أعرف</button>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-nav" onclick="nextCard()" style="flex: 1;">التالي ➡️</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressText">البطاقة 1 من 20</div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="hidden">
+            <div class="quiz-container">
+                <div class="quiz-question" id="quizQuestion">ما معنى "Hallo"؟</div>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+            <div class="progress-text" id="quizProgress">السؤال 1 من 10</div>
+        </div>
+
+        <!-- Level Test Section -->
+        <div id="levelSection" class="hidden">
+            <div class="level-test">
+                <div class="level-result">
+                    <div class="level-circle">
+                        <div class="level" id="userLevel">A1</div>
+                        <div class="label">مستوى الحالي</div>
+                    </div>
+                    <h2 id="levelTitle">مبتدئ</h2>
+                    <p id="levelDescription" style="margin-top: 15px; color: #7f8c8d;">
+                        أنت في بداية رحلتك في تعلم الألمانية. استمر في الممارسة!
+                    </p>
+                </div>
+                
+                <button class="btn btn-success" onclick="startLevelTest()" style="margin-top: 20px; width: 100%;">
+                    🎯 بدء اختبار تحديد المستوى
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script>
+        // قاعدة البيانات
+        const vocabulary = [
+            { german: "Hallo", pronunciation: "هالو", arabic: "مرحبا", example: "Hallo, wie geht es dir?" },
+            { german: "Guten Morgen", pronunciation: "غوتين مورغن", arabic: "صباح الخير", example: "Guten Morgen, Herr Schmidt" },
+            { german: "Guten Tag", pronunciation: "غوتين تاغ", arabic: "يوم الخير", example: "Guten Tag, wie heißen Sie?" },
+            { german: "Auf Wiedersehen", pronunciation: "أوف فيدر زيهن", arabic: "وداعاً", example: "Auf Wiedersehen, bis morgen!" },
+            { german: "Danke", pronunciation: "دانكه", arabic: "شكراً", example: "Danke schön!" },
+            { german: "Bitte", pronunciation: "بيته", arabic: "عفواً/تفضل", example: "Bitte schön!" },
+            { german: "Ja", pronunciation: "يا", arabic: "نعم", example: "Ja, das stimmt" },
+            { german: "Nein", pronunciation: "ناين", arabic: "لا", example: "Nein, danke" },
+            { german: "Ich", pronunciation: "إيش", arabic: "أنا", example: "Ich heiße..." },
+            { german: "Du", pronunciation: "دو", arabic: "أنت", example: "Wie heißt du?" },
+            { german: "Er", pronunciation: "إر", arabic: "هو", example: "Er ist Student" },
+            { german: "Sie", pronunciation: "زي", arabic: "هي/أنتم", example: "Sie ist Ärztin" },
+            { german: "Wasser", pronunciation: "فاسر", arabic: "ماء", example: "Ich möchte Wasser" },
+            { german: "Brot", pronunciation: "بروت", arabic: "خبز", example: "Ich esse Brot" },
+            { german: "Apfel", pronunciation: "آبل", arabic: "تفاحة", example: "Der Apfel ist rot" },
+            { german: "Haus", pronunciation: "هاوس", arabic: "منزل", example: "Das ist mein Haus" },
+            { german: "Buch", pronunciation: "بوخ", arabic: "كتاب", example: "Ich lese ein Buch" },
+            { german: "Schule", pronunciation: "شوله", arabic: "مدرسة", example: "Ich gehe zur Schule" },
+            { german: "Freund", pronunciation: "فراوند", arabic: "صديق", example: "Er ist mein Freund" },
+            { german: "Familie", pronunciation: "فاميلليه", arabic: "عائلة", example: "Meine Familie ist groß" }
+        ];
+
+        const quizQuestions = [
+            { question: "ما معنى 'Guten Morgen'؟", options: ["مساء الخير", "صباح الخير", "ليلة سعيدة", "يوم سعيد"], correct: 1 },
+            { question: "ما معنى 'Bitte'؟", options: ["شكراً", "عفواً", "نعم", "لا"], correct: 1 },
+            { question: "ما معنى 'Wasser'؟", options: ["خبز", "ماء", "تفاحة", "كتاب"], correct: 1 },
+            { question: "كيف تقول 'صديقي' بالألمانية؟", options: ["Freund", "Familie", "Schule", "Buch"], correct: 0 },
+            { question: "ما معنى 'Auf Wiedersehen'؟", options: ["مرحبا", "شكراً", "وداعاً", "من فضلك"], correct: 2 },
+            { question: "ما معنى 'Ich'؟", options: ["أنت", "أنا", "هو", "هي"], correct: 1 },
+            { question: "ما معنى 'Brot'؟", options: ["ماء", "خبز", "كتاب", "منزل"], correct: 1 },
+            { question: "كيف تقول 'مدرسة' بالألمانية؟", options: ["Schule", "Haus", "Buch", "Apfel"], correct: 0 },
+            { question: "ما معنى 'Danke'؟", options: ["عفواً", "نعم", "شكراً", "لا"], correct: 2 },
+            { question: "ما معنى 'Nein'؟", options: ["نعم", "لا", "ربما", "بالطبع"], correct: 1 }
+        ];
+
+        // متغيرات الحالة
+        let currentCardIndex
